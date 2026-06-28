@@ -1,0 +1,11 @@
+<button
+  (click)="toggleTheme.emit()"
+  class="w-10 h-10 rounded-xl flex items-center justify-center bg-card-bg border border-border hover:bg-card-hover-bg transition-all duration-300 hover:rotate-12"
+  [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+>
+  @if (isDark()) {
+    <span class="text-xl transition-transform">☀️</span>
+  } @else {
+    <span class="text-xl transition-transform">🌙</span>
+  }
+</button>

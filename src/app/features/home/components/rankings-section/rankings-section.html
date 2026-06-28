@@ -1,0 +1,52 @@
+<section id="rankings" class="max-w-7xl mx-auto px-4 md:px-6 py-10">
+  <!-- Header -->
+  <div class="mb-8">
+    <div class="text-xs tracking-widest uppercase text-emerald-500 mb-2 font-semibold">
+      City Rankings
+    </div>
+    <h2 class="font-display text-2xl md:text-3xl font-bold text-primary-text">
+      How cities compare today.
+    </h2>
+  </div>
+
+  <!-- Grid of Leaderboards -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Cleanest Air Card -->
+    <div class="bg-card-bg border border-border rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display text-xl font-bold text-primary-text">Cleanest Air 🏆</h3>
+        <div class="text-xs text-muted-text">Live · CPCB</div>
+      </div>
+      <div class="space-y-1">
+        @for (city of cleanestCities(); track city.id; let i = $index) {
+          <app-rank-row
+            [rank]="i + 1"
+            [cityName]="city.name"
+            [stateName]="city.state"
+            [aqiValue]="city.air.value"
+            [colorClass]="city.air.color"
+          />
+        }
+      </div>
+    </div>
+
+    <!-- Most Polluted Card -->
+    <div class="bg-card-bg border border-border rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display text-xl font-bold text-primary-text">Most Polluted ⚠️</h3>
+        <div class="text-xs text-muted-text">Live · CPCB</div>
+      </div>
+      <div class="space-y-1">
+        @for (city of mostPollutedCities(); track city.id; let i = $index) {
+          <app-rank-row
+            [rank]="i + 1"
+            [cityName]="city.name"
+            [stateName]="city.state"
+            [aqiValue]="city.air.value"
+            [colorClass]="city.air.color"
+          />
+        }
+      </div>
+    </div>
+  </div>
+</section>

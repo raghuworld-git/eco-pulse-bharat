@@ -1,0 +1,176 @@
+@if (isOpen()) {
+  <div
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 transition-opacity"
+    (click)="closeOnBackdrop($event)"
+  >
+    <!-- Modal Panel -->
+    <div
+      class="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-card-bg rounded-3xl border border-border-strong shadow-2xl p-6 md:p-8 relative animate-scale-in"
+    >
+      <!-- Header -->
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <div class="text-xs tracking-widest uppercase text-emerald-500 font-semibold mb-2">
+            Detailed Status
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-primary-text">
+            {{ city().name }}
+          </h2>
+        </div>
+        <button
+          (click)="modalState.close()"
+          class="w-10 h-10 rounded-full flex items-center justify-center bg-primary-bg hover:bg-card-hover-bg transition-colors border border-border"
+        >
+          <svg
+            class="w-5 h-5 text-muted-text"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4 Metric Panels Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Air Panel -->
+        <div class="bg-primary-bg/30 rounded-2xl p-5 border border-border">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-wider font-semibold text-muted-text"
+              >Air Quality</span
+            >
+            <span
+              class="px-2 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100"
+              >📡 CPCB</span
+            >
+          </div>
+          <div class="text-4xl font-bold mb-1" [ngClass]="city().air.color">
+            {{ city().air.value }}
+          </div>
+          <p class="text-sm text-secondary-text mb-3">
+            {{ city().air.label }} · PM2.5: {{ city().air.pm25 }}
+          </p>
+          <p class="text-xs italic text-muted-text bg-primary-bg/50 p-2 rounded">
+            {{ city().air.realWorld }}
+          </p>
+          <div class="mt-4 pt-4 border-t border-border">
+            <app-trend-chart title="How it's trending" [items]="airTrends()" />
+            <app-data-quality
+              [confidence]="city().air.confidence"
+              [sourceInfo]="city().air.sensorInfo"
+            />
+          </div>
+        </div>
+
+        <!-- Water Panel -->
+        <div class="bg-primary-bg/30 rounded-2xl p-5 border border-border">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-wider font-semibold text-muted-text"
+              >Water Reserves</span
+            >
+            <span
+              class="px-2 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100"
+              >📊 CWC</span
+            >
+          </div>
+          <div class="text-4xl font-bold mb-1" [ngClass]="city().water.color">
+            {{ city().water.value }}%
+          </div>
+          <p class="text-sm text-secondary-text mb-3">{{ city().water.label }}</p>
+          <p class="text-xs italic text-muted-text bg-primary-bg/50 p-2 rounded">
+            {{ city().water.realWorld }}
+          </p>
+          <div class="mt-4 pt-4 border-t border-border">
+            <app-trend-chart title="How it's trending" [items]="waterTrends()" />
+            <app-data-quality
+              [confidence]="city().water.confidence"
+              [sourceInfo]="city().water.sensorInfo"
+            />
+          </div>
+        </div>
+
+        <!-- Weather Panel -->
+        <div class="bg-primary-bg/30 rounded-2xl p-5 border border-border">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-wider font-semibold text-muted-text"
+              >Weather</span
+            >
+            <span
+              class="px-2 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-600 border border-red-100"
+              >🚨 IMD</span
+            >
+          </div>
+          <div class="text-4xl font-bold mb-1" [ngClass]="city().climate.color">
+            {{ city().climate.value }}°C
+          </div>
+          <p class="text-sm text-secondary-text mb-3">{{ city().climate.label }}</p>
+          <p class="text-xs italic text-muted-text bg-primary-bg/50 p-2 rounded">
+            {{ city().climate.realWorld }}
+          </p>
+          <div class="mt-4 pt-4 border-t border-border">
+            <app-forecast-list title="3-Day Forecast" [items]="weatherForecasts()" />
+            <app-data-quality
+              [confidence]="city().climate.confidence"
+              [sourceInfo]="city().climate.sensorInfo"
+            />
+          </div>
+        </div>
+
+        <!-- UV Panel -->
+        <div class="bg-primary-bg/30 rounded-2xl p-5 border border-border">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-wider font-semibold text-muted-text"
+              >UV Index</span
+            >
+            <span
+              class="px-2 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-600 border border-orange-100"
+              >☀️ OWM</span
+            >
+          </div>
+          <div class="text-4xl font-bold mb-1" [ngClass]="city().uv.color">
+            {{ city().uv.value }}
+          </div>
+          <p class="text-sm text-secondary-text mb-3">{{ city().uv.label }}</p>
+          <p class="text-xs italic text-muted-text bg-primary-bg/50 p-2 rounded">
+            {{ city().uv.realWorld }}
+          </p>
+          <div class="mt-4 pt-4 border-t border-border">
+            <app-forecast-list title="Today's Hourly" [items]="uvForecasts()" />
+            <app-data-quality
+              [confidence]="city().uv.confidence"
+              [sourceInfo]="city().uv.sensorInfo"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations Box -->
+      <div
+        class="bg-gradient-to-br from-emerald-500/5 to-cyan-500/5 border border-emerald-500/20 rounded-2xl p-5"
+      >
+        <div class="text-xs tracking-widest uppercase text-emerald-600 font-semibold mb-3">
+          What to do today
+        </div>
+        <ul class="space-y-2 text-sm text-secondary-text">
+          <li class="flex items-start gap-2">
+            <span class="text-red-500 mt-0.5">⚠️</span>
+            <strong class="text-primary-text">Stay indoors 12 PM – 4 PM</strong> due to heatwave.
+            Drink plenty of water.
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-orange-500 mt-0.5">☀️</span>
+            <strong class="text-primary-text">Apply SPF 30+ sunscreen</strong> if going out. Wear
+            sunglasses and hat.
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-yellow-500 mt-0.5">🫁</span>
+            <strong class="text-primary-text">Limit prolonged outdoor exercise</strong> if you're in
+            a sensitive group.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,61 @@
+<div class="max-w-7xl mx-auto px-4 md:px-6 pt-8 md:pt-12 pb-8">
+  <!-- Greeting -->
+  <div class="mb-6">
+    <div
+      class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-border bg-card-bg text-xs text-secondary-text mb-3"
+    >
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      Friday, June 27 · Updated 8:30 AM
+    </div>
+    <h1 class="font-display text-2xl md:text-4xl font-bold text-primary-text leading-tight">
+      Good morning,
+      <span
+        class="bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-500 bg-clip-text text-transparent"
+        >{{ currentCity().name }}</span
+      >.
+    </h1>
+  </div>
+
+  <!-- TL;DR Summary -->
+  <app-tldr-box [summary]="currentCity().tldr" />
+
+  <!-- Core 4 Metrics Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+    <app-metric-card
+      title="Air Quality"
+      icon="🫁"
+      [metric]="currentCity().air"
+      (cardClicked)="openDashboard('air')"
+    />
+    <app-metric-card
+      title="Water Security"
+      icon="💧"
+      [metric]="currentCity().water"
+      (cardClicked)="openDashboard('water')"
+    />
+    <app-metric-card
+      title="Weather"
+      icon="⛈️"
+      [metric]="currentCity().climate"
+      (cardClicked)="openDashboard('climate')"
+    />
+    <app-metric-card
+      title="UV Index"
+      icon="☀️"
+      [metric]="currentCity().uv"
+      (cardClicked)="openDashboard('uv')"
+    />
+  </div>
+
+  <!-- Alert Strip (Only shows if alert exists) -->
+  @if (currentCity().alert) {
+    <div class="mt-5">
+      <app-alert-strip [alert]="currentCity().alert" />
+    </div>
+  }
+
+  <app-rankings-section
+    [cleanestCities]="cleanestCities()"
+    [mostPollutedCities]="mostPollutedCities()"
+  />
+</div>

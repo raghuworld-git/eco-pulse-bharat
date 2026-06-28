@@ -1,0 +1,20 @@
+<div class="flex items-center gap-4 p-3 rounded-xl transition-all duration-200 hover:bg-primary-bg/50 hover:translate-x-1 cursor-pointer group">
+  <!-- Rank Number -->
+  <div class="text-xl font-bold w-8" [ngClass]="colorClass()">
+    {{ rank().toString().padStart(2, '0') }}
+  </div>
+  
+  <!-- City & State -->
+  <div class="flex-1">
+    <div class="font-semibold text-sm text-primary-text group-hover:text-emerald-500 transition-colors">
+      {{ cityName() }}
+    </div>
+    <div class="text-xs text-muted-text">{{ stateName() }}</div>
+  </div>
+  
+  <!-- AQI Value -->
+  <div class="text-right">
+    <div class="font-bold text-lg" [ngClass]="colorClass()">{{ aqiValue() }}</div>
+    <div class="text-xs text-muted-text">AQI</div>
+  </div>
+</div>

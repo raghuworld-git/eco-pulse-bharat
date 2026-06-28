@@ -1,0 +1,18 @@
+<div class="bg-card-bg border border-border rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3"
+     [ngClass]="{
+       'border-l-4 border-l-red-500': alert().type === 'danger',
+       'border-l-4 border-l-orange-500': alert().type === 'warning',
+       'border-l-4 border-l-emerald-500': alert().type === 'success'
+     }">
+  <div class="flex items-center gap-3">
+    <span class="px-3 py-1 rounded-full text-xs font-semibold"
+          [ngClass]="{
+            'bg-red-50 text-red-600 border border-red-100': alert().type === 'danger',
+            'bg-orange-50 text-orange-600 border border-orange-100': alert().type === 'warning',
+            'bg-emerald-50 text-emerald-600 border border-emerald-100': alert().type === 'success'
+          }">
+      ⚠️ {{ alert().title }}
+    </span>
+    <span class="text-sm text-secondary-text" [innerHTML]="alert().text"></span>
+  </div>
+</div>

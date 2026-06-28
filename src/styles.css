@@ -1,3 +1,98 @@
-/* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+/* ADD THIS LINE: Explicitly tell Tailwind v4 to scan Angular files */
+@source "../src/**/*.{html,ts}";
+
+/* Import Fonts */
+/* @import url('https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.3/index.css'); */
+
+/* Configure Class-based Dark Mode for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+/* Define CSS Variables for Light/Dark modes */
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+}
+
+.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --bg-card-hover: #334155;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+}
+
+/* Map CSS variables to Tailwind v4 Theme */
+@theme {
+  --color-primary-bg: var(--bg-primary);
+  --color-secondary-bg: var(--bg-secondary);
+  --color-card-bg: var(--bg-card);
+  --color-card-hover-bg: var(--bg-card-hover);
+
+  --color-primary-text: var(--text-primary);
+  --color-secondary-text: var(--text-secondary);
+  --color-muted-text: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Tailwind v4 utility aliases for the custom theme tokens */
+@utility bg-primary-bg {
+  background-color: var(--bg-primary);
+}
+@utility bg-secondary-bg {
+  background-color: var(--bg-secondary);
+}
+@utility bg-card-bg {
+  background-color: var(--bg-card);
+}
+@utility bg-card-hover-bg {
+  background-color: var(--bg-card-hover);
+}
+
+@utility text-primary-text {
+  color: var(--text-primary);
+}
+@utility text-secondary-text {
+  color: var(--text-secondary);
+}
+@utility text-muted-text {
+  color: var(--text-muted);
+}
+
+@utility border-border {
+  border-color: var(--border);
+}
+@utility border-border-strong {
+  border-color: var(--border-strong);
+}
+
+/* Base Styles */
+body {
+  @apply bg-primary-bg text-primary-text transition-colors duration-300 font-sans;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  @apply font-display tracking-tight;
+}
